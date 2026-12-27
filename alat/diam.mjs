@@ -1,0 +1,3 @@
+import {bundle} from '@remotion/bundler';import {renderStill,selectComposition,openBrowser} from '@remotion/renderer';
+const x={browserExecutable:process.env.CHROME,chromiumOptions:{gl:'swangle'}};const u=await bundle({entryPoint:process.cwd()+'/src/index.jsx'});const b=await openBrowser('chrome',x);const c=await selectComposition({serveUrl:u,id:'Misi',puppeteerInstance:b,...x});
+for(const t of process.argv[3].split(',')){await renderStill({serveUrl:u,composition:c,frame:Math.round(t*30),output:`${process.argv[2]}/${t.padStart(5,'0')}.jpg`,imageFormat:'jpeg',puppeteerInstance:b,...x})}await b.close({silent:true});process.exit(0);

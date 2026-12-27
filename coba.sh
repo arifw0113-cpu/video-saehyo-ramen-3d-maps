@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/334733864941/scratchpad; npx esbuild src/halaman.js --bundle --outfile=build/h.js --log-level=warning && timeout ${3:-112} node rekam.mjs diam ${2:-960} $S/uji $1 2>&1 | sort | uniq -c | sort -k1nr | cut -c1-1500 | head -40

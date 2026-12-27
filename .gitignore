@@ -1,0 +1,11 @@
+node_modules/
+build/
+hasil/
+log/
+.env*
+*.pem
+*.key
+.DS_Store
+public/latar.mp4
+public/campur.wav
+audio/campur.wav
