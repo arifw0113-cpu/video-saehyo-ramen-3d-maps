@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill,OffthreadVideo,Img,Audio,staticFile,useCurrentFrame,continueRender,delayRender} from 'remotion';
 import * as J from './jalur.js';import VO from './vo.json';
-const O='#FF4B2E',P='#F3F1EA',CY='#46E0DE',B='rgba(243,241,234,.62)';
+const O='#FF4B2E',P='#F3F1EA',CY='#46E0DE',B='rgba(243,241,234,.80)';
 const h=delayRender('font');Promise.all([500,700].map(w=>new FontFace('JB',`url(${staticFile(`font/jetbrains-mono-latin-${w}-normal.woff2`)})`,{weight:String(w)}).load().then(f=>document.fonts.add(f)))).then(()=>continueRender(h));
 const ss=J.ss,ang=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.'),dd=n=>String(n).padStart(2,'0');
 const Kotak=({x,y,s,c=P,n,l,k=1,o=1,tebal=2})=>{const r=s*(1+(1-k)*.7),q=Math.max(9,r*.42);const g=[[0,0,1,1],[1,0,-1,1],[0,1,1,-1],[1,1,-1,-1]];
@@ -31,9 +31,10 @@ export const Misi=()=>{const f=useCurrentFrame(),t=f/30;const k=J.kunci(t),beku=
  const kun=ss(55.5,55.95,t),kd=J.layar(Math.max(55,t),J.lokal(0,2.6,.4));
  const putar=az;const garis=[];for(let d=-60;d<=60;d+=5){const a=Math.round((putar+d)/5)*5,x=(a-putar)*7;if(Math.abs(x)>300)continue;const m=(a+360)%360,na={0:'U',45:'TL',90:'T',135:'TG',180:'S',225:'BD',270:'B',315:'BL'}[m];garis.push([x,na||(m%15===0?dd(m):null),!!na,m])}
  
- return <AbsoluteFill style={{background:'#05060c',fontFamily:'JB',color:P,fontWeight:500}}>
+ return <AbsoluteFill style={{background:'#05060c',fontFamily:'JB',color:P,fontWeight:500,textShadow:'0 0 4px rgba(4,6,14,.95),0 1px 10px rgba(4,6,14,.75)'}}>
  <OffthreadVideo src={staticFile('latar.mp4')} muted/><Audio src={staticFile('campur.wav')}/>
  <AbsoluteFill style={{background:'linear-gradient(180deg,rgba(4,6,14,.55),transparent 17%,transparent 80%,rgba(4,6,14,.68))',opacity:hud}}/>
+ <AbsoluteFill style={{background:'linear-gradient(180deg,transparent 62%,rgba(4,6,14,.82))',opacity:ss(44.5,45.1,t)*(1-ss(47.2,47.8,t))}}/>
  {beku&&<AbsoluteFill style={{boxShadow:`inset 0 0 0 3px ${O}`,opacity:.75}}/>}
  {/* label peta */}
  {J.PETA.map(([n,m,p,a,b])=>{if(t<a||t>b)return null;const s=J.layar(t,p);if(!s||s.x<60||s.x>1640||s.y<130||s.y>940)return null;const o=ss(a,a+.35,t)*(1-ss(b-.35,b,t));return <div key={n} style={{position:'absolute',left:s.x,top:s.y,opacity:o}}><div style={{position:'absolute',width:1.5,height:62,background:P,bottom:0,left:0}}/><div style={{position:'absolute',left:-4,top:-4,width:9,height:9,background:O}}/><div style={{position:'absolute',bottom:44,left:12,whiteSpace:'nowrap',fontSize:22,fontWeight:700,textShadow:'0 0 8px #000,0 0 3px #000'}}>{n}{m?<span style={{color:B,fontWeight:500}}>{'  '+m}</span>:null}</div></div>})}
@@ -45,7 +46,7 @@ export const Misi=()=>{const f=useCurrentFrame(),t=f/30;const k=J.kunci(t),beku=
  {/* pojok kiri atas */}
  <div style={{position:'absolute',left:60,top:48,opacity:hud}}><div style={{display:'flex',alignItems:'center',gap:14,fontSize:30,fontWeight:700}}><div style={{width:20,height:20,background:O}}/>MOJOKERTO</div><div style={{fontSize:20,color:beku?O:B,marginTop:8}}>{ph}</div></div>
  {/* kompas */}
- <div style={{position:'absolute',left:660,width:600,top:46,height:56,opacity:hud*.95,overflow:'hidden',WebkitMaskImage:'linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)'}}>{garis.map(([x,n,b,m])=><div key={m} style={{position:'absolute',left:300+x}}><div style={{width:1.5,height:b?14:8,background:P,opacity:b?1:.6}}/>{n&&<div style={{position:'absolute',top:19,left:-30,width:60,textAlign:'center',fontSize:b?21:15,fontWeight:b?700:500,color:b?P:B}}>{n}</div>}</div>)}</div><div style={{position:'absolute',left:954,top:32,opacity:hud,borderLeft:'6px solid transparent',borderRight:'6px solid transparent',borderTop:`10px solid ${O}`}}/>
+ <div style={{position:'absolute',left:660,width:600,top:46,height:56,opacity:hud*.95*(1-akhir),overflow:'hidden',WebkitMaskImage:'linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)'}}>{garis.map(([x,n,b,m])=><div key={m} style={{position:'absolute',left:300+x}}><div style={{width:1.5,height:b?14:8,background:P,opacity:b?1:.6}}/>{n&&<div style={{position:'absolute',top:19,left:-30,width:60,textAlign:'center',fontSize:b?21:15,fontWeight:b?700:500,color:b?P:B}}>{n}</div>}</div>)}</div><div style={{position:'absolute',left:954,top:32,opacity:hud*(1-akhir),borderLeft:'6px solid transparent',borderRight:'6px solid transparent',borderTop:`10px solid ${O}`}}/>
  {/* kanan atas */}
  <div style={{position:'absolute',right:60,top:44,textAlign:'right',opacity:hud*(1-akhir)}}><div style={{fontSize:34,fontWeight:700,color:beku?O:P}}>{beku?'❚❚ ':''}{jam} WIB</div><div style={{fontSize:19,color:B,marginTop:4,lineHeight:'28px'}}>{lat.toFixed(5).replace('.',',')} LS  {lon.toFixed(5).replace('.',',')} BT<br/>KETINGGIAN {ang(Math.max(1,k[1]))} M</div></div>
  {/* daftar */}
@@ -56,7 +57,7 @@ export const Misi=()=>{const f=useCurrentFrame(),t=f/30;const k=J.kunci(t),beku=
  <div style={{position:'absolute',right:60,bottom:58,textAlign:'right',opacity:hud*(1-akhir)}}>{t>=44.5&&t<47.8&&<div style={{marginBottom:20,opacity:ss(44.6,45.1,t)*(1-ss(47.2,47.7,t)),fontSize:18}}><div style={{fontWeight:700,marginBottom:8,fontSize:21}}>PETA AROMA KUAH</div><div style={{width:300,height:12,marginLeft:'auto',background:'linear-gradient(90deg,#2a0d3a,#8d2a8f,#e04fb0,#f7e07a)'}}/><div style={{display:'flex',justifyContent:'space-between',width:300,marginLeft:'auto',color:B,marginTop:5}}><span>TIPIS</span><span>PEKAT</span></div></div>}
  <div style={{fontSize:19,color:B}}>{c[0]}</div><div style={{fontSize:46,fontWeight:700,lineHeight:'54px',color:c[0]==='LAMPU MENYALA'&&t>51.6?O:P}}>{c[1]}</div><Batang v={c[2]} c={c[3]}/></div>
  {/* kartu akhir */}
- {akhir>0&&<AbsoluteFill style={{opacity:akhir}}><AbsoluteFill style={{background:'linear-gradient(90deg,rgba(6,7,13,.0) 30%,rgba(6,7,13,.82) 58%,rgba(6,7,13,.94))'}}/><div style={{position:'absolute',right:70,top:215,width:760,transform:`translateX(${(1-akhir)*50}px)`}}>
+ {akhir>0&&<AbsoluteFill style={{opacity:akhir}}><AbsoluteFill style={{background:'linear-gradient(90deg,rgba(6,7,13,0) 46%,rgba(6,7,13,.84) 62%,rgba(6,7,13,.94))'}}/><div style={{position:'absolute',right:70,top:215,width:760,transform:`translateX(${(1-akhir)*50}px)`}}>
   <Img src={staticFile('menu/curry.webp')} style={{width:430,display:'block',margin:'0 auto 6px 90px',transform:`rotate(${(1-akhir)*-10}deg)`}}/>
   <div style={{background:O,display:'inline-block',color:'#fff',fontSize:24,fontWeight:700,padding:'5px 14px'}}>KETEMU</div><div style={{fontSize:86,fontWeight:700,lineHeight:'100px',whiteSpace:'nowrap',letterSpacing:-3}}>SAEHYO RAMEN</div>
   <div style={{fontSize:27,lineHeight:'42px',color:P,marginTop:8}}>Jl. Cinde Baru Tengah, Prajurit Kulon<br/>Kota Mojokerto<br/><b>Selasa-Minggu 12.00-22.00</b><span style={{color:B}}>  Senin libur</span></div><div style={{fontSize:32,fontWeight:700,color:'#FF7A5E',marginTop:10}}>@saehyoramen_</div></div></AbsoluteFill>}
